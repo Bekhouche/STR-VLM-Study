@@ -1,0 +1,13 @@
+# Everything below is downloaded or computed by the scripts.
+board/
+predictions/
+predictions_realpairs/
+runs/
+runs_checks/
+results/
+outputs/
+__pycache__/
+*.pyc
+.venv/
+.cache/
+logs_*.txt

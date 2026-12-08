@@ -1,0 +1,5 @@
+tysirai[vision,vlm,data,report] @ git+https://github.com/tysirai/tysirai@v0.0.9
+# versions used for the paper (figures depend on the matplotlib version)
+numpy==2.2.6
+matplotlib==3.10.9
+nltk==3.10.4
