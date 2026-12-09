@@ -203,7 +203,7 @@ def complexity_table(models):
         return f"{lat[m]['ms_per_crop_median']:.1f} & {lat[m]['peak_memory_gb']:.2f}" if m in lat else "-- & --"
     lines = [r"\begin{table}[t]",
              r"\caption{Model size, compute and training data. Parameters are counted on the loaded models. "
-             r"GFLOPs are counted by TysirAI (PyTorch FLOP counter, attention kernels included) on one forward "
+             r"GFLOPs are counted by TysirAI~\cite{bekhouche_tysirai} (PyTorch FLOP counter, attention kernels included) on one forward "
              r"pass of the first IIIT5K crop, resized to $32\times128$ and then to the model's input size, for the "
              r"STR models; autoregressive decoders stop at the end token, so their count grows with the word "
              r"length. GFLOPs are not reported for the VLMs, whose "
