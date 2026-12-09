@@ -80,7 +80,7 @@ def summary_table(data, models):
     best_str = [max(r1(values[m][j]) for m in str_models) for j in range(n)]
     lines = [r"\begin{table*}[t]",
              r"\caption{Average results per benchmark group: alphanumeric word accuracy (Acc., main metric), "
-             r"case-insensitive exact match on the raw strings (Exact), and $1-\mathrm{NED}$ (normalised edit "
+             r"case-insensitive exact match on the raw strings (Exact), and $1-\mathrm{NED}$ (normalized edit "
              r"distance on the alphanumeric strings). Union14M averages the 7 benchmark categories. "
              r"Bold: best overall; underlined: best specialized STR model.}",
              r"\label{tab:summary}", r"\centering", r"\resizebox{\textwidth}{!}{%",
