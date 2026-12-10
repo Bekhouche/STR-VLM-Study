@@ -103,7 +103,7 @@ def summary_table(data, models):
 
 
 def incomplete_table(data, models):
-    lines = [r"\begin{table}[t]",
+    lines = [r"\begin{table}[tp]",  # with 19 STR rows, [t] alone defers it to the end of the text
              r"\caption{Truncated words. Word accuracy on Union14M \texttt{incomplete} (ground truth = the "
              r"visible, truncated text) and on \texttt{incomplete-ori}, which holds the same words before "
              r"truncation in separate crops. Completions: share of wrong \texttt{incomplete} predictions that "
