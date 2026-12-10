@@ -11,7 +11,7 @@
 #   realpairs/                         # authors'-code checkpoints (Table 6), see realpairs/README.md
 set -eu
 cd "$(dirname "$0")"
-python scripts/collect_board.py                       # board predictions at tag 2026.5 -> predictions/
+python scripts/collect_board.py                       # board predictions at tag 2026.6 -> predictions/
 if [ -d runs ]; then python scripts/import_runs.py      # own ablation runs -> predictions/
 elif [ ! -f results/complexity.json ]; then python scripts/download_predictions.py; fi
 python scripts/paper_tables.py                        # outputs/tables/

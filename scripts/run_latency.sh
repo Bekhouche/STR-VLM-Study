@@ -1,5 +1,5 @@
 #!/bin/bash
-# Latency and peak GPU memory of the 23 models of the main tables (Table A.x, complexity), with
+# Latency and peak GPU memory of the 25 models of the main tables (Table A.x, complexity), with
 # `tysirai benchmark-latency`: 200 IIIT5K crops, one at a time, after 10 warm-up crops. The paper used one NVIDIA L4.
 # Output: results/latency/<model>.json, merged into results/latency_tysirai.json.
 #
@@ -8,7 +8,7 @@ set -u
 cd "$(dirname "$0")/.."
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}  # with one thread per core, VLM generation slows down on a shared CPU
 mkdir -p results/latency
-for m in VGG-CTC-STR@v1 CRNN-STR@v1 VGG-BiLSTM-CTC-STR@v1 ResNet-CTC-STR@v1 ResNet-TEncoder-SRN-STR@v1 \
+for m in VGG-CTC-STR@v1 CRNN-STR@v1 VGG-BiLSTM-CTC-STR@v1 ResNet-CTC-STR@v1 PBBN-CTC-MJST-STR@v1 PBBN-BiLSTM-MJST-STR@v1 ResNet-TEncoder-SRN-STR@v1 \
     TPS-ResNet-BiLSTM-CTC-STR@v1 TPS-ResNet-BiLSTM-Attn-STR@v1 TPS-ResNet-BiLSTM-Attn-CS-STR@v1 ASTER-STR@v1 \
     MORAN-STR@v1 DAN-STR@v1 ABINet-Synth-STR@v1 MGP-STR-Base-STR@v1 CLIP4STR-B-Synth-STR@v1 PARSeq-STR@v1 \
     MAERec-B-STR@v1 Florence-2-large-STR@v1 GOT-OCR-2.0-STR@v1 Qwen3-VL-2B-STR@v1 Qwen3-VL-8B-STR@v2 \

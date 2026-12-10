@@ -2,14 +2,14 @@
 
 Every number of the paper comes from these predictions. This script:
 
-1. downloads the board predictions of the study's 24 models at TAG into board/<TAG>/<model>/<dataset>.jsonl;
+1. downloads the board predictions of the study's 26 models at TAG into board/<TAG>/<model>/<dataset>.jsonl;
 2. writes them in the format of this study, predictions/tysirai_<model>.jsonl, one line per sample with
    model, dataset, index, prediction and target; the target is the label of the local TysirAI copy
    of the dataset (`tysirai data scan` first), the copy the board was scored on;
 3. with --check, compares every complete local TysirAI run of these models (TYSIRAI_RUNS, default
    ~/.tysirai/runs) with the board, sample by sample, and writes results/board_check.json.
 
-    python scripts/collect_board.py [--check]          # TAG=2026.5 by default
+    python scripts/collect_board.py [--check]          # TAG=2026.6 by default
 """
 import glob
 import json
@@ -19,14 +19,16 @@ import urllib.request
 
 import paper_data as pd
 
-TAG = os.environ.get("TAG", "2026.5")
+TAG = os.environ.get("TAG", "2026.6")
 REPO = "https://huggingface.co/datasets/tysirai/STR-Leaderboard-results"
 BOARD_DIR = os.path.join(pd.ROOT, "board", TAG)
 RUNS = os.environ.get("TYSIRAI_RUNS", os.path.expanduser("~/.tysirai/runs"))
 # TysirAI name@version -> model name of the study (prediction files, paper_data.MODELS)
 NAMES = {
     "VGG-CTC-STR@v1": "VGG-CTC-STR", "CRNN-STR@v1": "CRNN-STR", "VGG-BiLSTM-CTC-STR@v1": "VGG-BiLSTM-CTC-STR",
-    "ResNet-CTC-STR@v1": "ResNet-CTC-STR", "ResNet-TEncoder-SRN-STR@v1": "ResNet-TEncoder-SRN-STR",
+    "ResNet-CTC-STR@v1": "ResNet-CTC-STR",
+    "PBBN-CTC-MJST-STR@v1": "PBBN-CTC-STR", "PBBN-BiLSTM-MJST-STR@v1": "PBBN-BiLSTM-STR",
+    "ResNet-TEncoder-SRN-STR@v1": "ResNet-TEncoder-SRN-STR",
     "TPS-ResNet-BiLSTM-CTC-STR@v1": "TPS-ResNet-BiLSTM-CTC-STR",
     "TPS-ResNet-BiLSTM-Attn-STR@v1": "TPS-ResNet-BiLSTM-Attn-STR",
     "TPS-ResNet-BiLSTM-Attn-CS-STR@v1": "TPS-ResNet-BiLSTM-Attn-CS-STR", "ASTER-STR@v1": "ASTER-STR",

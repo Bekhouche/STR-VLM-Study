@@ -2,11 +2,11 @@
 
 Code of the paper *A Comparative Study of Scene Text Recognition: Specialized Models vs. Vision-Language Models*.
 
-The study compares 16 specialized scene text recognition (STR) models, 2 OCR-specialized vision-language models
+The study compares 18 specialized scene text recognition (STR) models, 2 OCR-specialized vision-language models
 (VLMs) and 5 general open-weight VLMs on 18 datasets under one protocol. Every model of the main tables runs in
 [TysirAI](https://github.com/tysirai/tysirai) ([doi:10.5281/zenodo.24922611](https://doi.org/10.5281/zenodo.24922611)),
 and every number of the paper is computed from the predictions of the
-[TysirAI STR board](https://huggingface.co/datasets/tysirai/STR-Leaderboard-results) at tag **2026.5**. This
+[TysirAI STR board](https://huggingface.co/datasets/tysirai/STR-Leaderboard-results) at tag **2026.6**. This
 repository holds no model and no framework code: it downloads these predictions, runs the extra experiments with
 TysirAI, and writes the tables, figures and numbers of the paper.
 
@@ -32,7 +32,7 @@ SVTP, CUTE80, SVHN, COCO-Text V2 (validation split), TextZoom and the Union14M-B
 bash reproduce.sh
 ```
 
-This downloads the board predictions of the 24 models (the 23 models of the main tables and Qwen3-VL-32B) and
+This downloads the board predictions of the 26 models (the 25 models of the main tables and Qwen3-VL-32B) and
 writes them to `predictions/`. It also downloads the files that are not on the board from
 [Bekhouche/STR-VLM-Study](https://huggingface.co/datasets/Bekhouche/STR-VLM-Study) on the Hugging Face Hub, at the
 commit used for the paper (`scripts/download_predictions.py`): the keep-ratio and prompt ablations, the Table 6
@@ -59,7 +59,7 @@ of the download; each writes its own outputs and skips what is already done.
 
 ```bash
 export CUDA_VISIBLE_DEVICES=0
-bash scripts/run_ablations.sh          # keep-ratio input (16 STR models) and 2 prompts (5 general VLMs)
+bash scripts/run_ablations.sh          # keep-ratio input (18 STR models) and 2 prompts (5 general VLMs)
 python scripts/complexity.py           # parameters and GFLOPs at a 32x128 input
 bash scripts/run_latency.sh            # latency and peak GPU memory, one crop at a time
 bash scripts/check_aster_input.sh      # ASTER at 32x128 and 64x256 (Methods section)
@@ -70,6 +70,9 @@ The ablations are `tysirai evaluate` runs with one changed node argument (`--set
 `--set processing.keep_ratio=true`; runs with changed arguments are never used on the board. To check that a local
 run gives the board's predictions, evaluate a model with `tysirai evaluate tysirai/<model> --protocol
 str/benchmark@v1` and run `python scripts/collect_board.py --check`.
+
+The 2 PBBN models (PBBN-CTC and PBBN-BiLSTM) are not in TysirAI 0.0.9: their GPU steps need TysirAI at commit
+`d6defca`, the commit that added them, installed in the same way.
 
 ## Same architecture, synthetic or real training data (Table 6)
 
