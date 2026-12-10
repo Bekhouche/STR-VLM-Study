@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ablation runs of the paper (Tables 7 and 9), with `tysirai evaluate` and one changed node argument:
-#   keep-ratio input for the 18 specialized STR models (all 18 datasets);
+#   keep-ratio input for the 19 specialized STR models (all 18 datasets);
 #   two prompts for the 5 general VLMs: "visible" on incomplete and incomplete-ori, "multiword" on multi-words and SVT.
 # Each run goes to its own run store, runs/<model>__<kind>; import them with scripts/import_runs.py.
 #
@@ -18,7 +18,7 @@ run() {  # run <tag> <arguments of tysirai evaluate>
 }
 
 if [ "$which" = all ] || [ "$which" = keepratio ]; then
-  for m in VGG-CTC-STR@v1 CRNN-STR@v1 VGG-BiLSTM-CTC-STR@v1 ResNet-CTC-STR@v1 PBBN-CTC-MJST-STR@v1 PBBN-BiLSTM-MJST-STR@v1 ResNet-TEncoder-SRN-STR@v1 \
+  for m in VGG-CTC-STR@v1 CRNN-STR@v1 VGG-BiLSTM-CTC-STR@v1 ResNet-CTC-STR@v1 CRNN-MJST-STR@v1 PBBN-CTC-MJST-STR@v1 PBBN-BiLSTM-MJST-STR@v1 ResNet-TEncoder-SRN-STR@v1 \
       TPS-ResNet-BiLSTM-CTC-STR@v1 TPS-ResNet-BiLSTM-Attn-STR@v1 TPS-ResNet-BiLSTM-Attn-CS-STR@v1 MORAN-STR@v1 \
       DAN-STR@v1 ABINet-Synth-STR@v1 MGP-STR-Base-STR@v1 CLIP4STR-B-Synth-STR@v1 PARSeq-STR@v1 MAERec-B-STR@v1; do
     run "${m}__keepratio" tysirai/$m --set processing.keep_ratio=true

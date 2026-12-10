@@ -39,6 +39,7 @@ MODELS = [
     ("CRNN-STR", "CRNN", "str_synth", "MJ"),
     ("VGG-BiLSTM-CTC-STR", "VGG-BiLSTM-CTC", "str_synth", "MJ+ST"),
     ("ResNet-CTC-STR", "ResNet-CTC", "str_synth", "MJ+ST"),
+    ("CRNN-MJST-STR", "CRNN-MJST", "str_synth", "MJ+ST"),
     ("PBBN-CTC-STR", "PBBN-CTC", "str_synth", "MJ+ST"),
     ("PBBN-BiLSTM-STR", "PBBN-BiLSTM", "str_synth", "MJ+ST"),
     ("ResNet-TEncoder-SRN-STR", "ResNet-TEnc-SRN", "str_synth", "MJ+ST"),

@@ -2,7 +2,7 @@
 
 Every number of the paper comes from these predictions. This script:
 
-1. downloads the board predictions of the study's 26 models at TAG into board/<TAG>/<model>/<dataset>.jsonl;
+1. downloads the board predictions of the study's 27 models at TAG into board/<TAG>/<model>/<dataset>.jsonl;
 2. writes them in the format of this study, predictions/tysirai_<model>.jsonl, one line per sample with
    model, dataset, index, prediction and target; the target is the label of the local TysirAI copy
    of the dataset (`tysirai data scan` first), the copy the board was scored on;
@@ -27,7 +27,7 @@ RUNS = os.environ.get("TYSIRAI_RUNS", os.path.expanduser("~/.tysirai/runs"))
 NAMES = {
     "VGG-CTC-STR@v1": "VGG-CTC-STR", "CRNN-STR@v1": "CRNN-STR", "VGG-BiLSTM-CTC-STR@v1": "VGG-BiLSTM-CTC-STR",
     "ResNet-CTC-STR@v1": "ResNet-CTC-STR",
-    "PBBN-CTC-MJST-STR@v1": "PBBN-CTC-STR", "PBBN-BiLSTM-MJST-STR@v1": "PBBN-BiLSTM-STR",
+    "CRNN-MJST-STR@v1": "CRNN-MJST-STR", "PBBN-CTC-MJST-STR@v1": "PBBN-CTC-STR", "PBBN-BiLSTM-MJST-STR@v1": "PBBN-BiLSTM-STR",
     "ResNet-TEncoder-SRN-STR@v1": "ResNet-TEncoder-SRN-STR",
     "TPS-ResNet-BiLSTM-CTC-STR@v1": "TPS-ResNet-BiLSTM-CTC-STR",
     "TPS-ResNet-BiLSTM-Attn-STR@v1": "TPS-ResNet-BiLSTM-Attn-STR",
