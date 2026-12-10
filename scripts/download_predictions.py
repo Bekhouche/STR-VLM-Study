@@ -14,7 +14,7 @@ import os
 from huggingface_hub import snapshot_download
 
 REPO = "Bekhouche/STR-VLM-Study"
-REVISION = os.environ.get("PREDICTIONS_REVISION", "f54d474e3c66e406bfe60af863a2feea0e0045e8")  # the files of the paper
+REVISION = os.environ.get("PREDICTIONS_REVISION", "970c121f04d5bc886fbbc03419e303179445b360")  # the files of the paper
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 if __name__ == "__main__":
