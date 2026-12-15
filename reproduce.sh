@@ -18,6 +18,7 @@ python scripts/paper_tables.py                        # outputs/tables/
 python scripts/paper_figures.py                       # outputs/figures/
 python scripts/paper_qualitative_figure.py
 python scripts/bootstrap_ci.py                        # results/bootstrap_ci.json
+python scripts/export_metrics_csv.py                  # results/per_dataset_metrics.csv
 python scripts/score_32b.py > /dev/null               # results/qwen3vl32b_metrics.json
 python scripts/paper_text_numbers.py > /dev/null      # results/text_numbers.json
 if ls predictions_realpairs/*.jsonl >/dev/null 2>&1; then python realpairs/score_realpairs.py; fi

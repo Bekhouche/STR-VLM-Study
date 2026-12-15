@@ -48,6 +48,7 @@ predictions, and the complexity and latency measurements. It then computes every
 | `results/bootstrap_ci.json` | `scripts/bootstrap_ci.py` | 95% intervals and p-values |
 | `results/qwen3vl32b_metrics.json` | `scripts/score_32b.py` | scaling paragraph (Qwen3-VL-32B) |
 | `results/text_numbers.json` | `scripts/paper_text_numbers.py` | numbers quoted in the text |
+| `results/per_dataset_metrics.csv` | `scripts/export_metrics_csv.py` | word accuracy, exact match and 1-NED per model and dataset |
 
 The metric is word accuracy after lowercasing and keeping only `[a-z0-9]`; group averages are unweighted means over
 their datasets (`scripts/paper_data.py`).
