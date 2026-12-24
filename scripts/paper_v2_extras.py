@@ -1,5 +1,6 @@
 """Table 8 (truncated words) and Figures A.1 and A.2 with the 3 real-data checkpoints of the updated summary table
-(IGTR-PD, SMTR and SVTRv2-B, authors' code, predictions_realpairs/), added to the real-data group.
+(IGTR-PD, SMTR and SVTRv2-B, authors' code, predictions_realpairs/), added to the real-data group. PARSeq and MAERec-B are left out: their training data
+overlaps the Union14M benchmark.
 
 Same code as paper_tables.incomplete_table and paper_figures.main; only the model list grows. Writes
 outputs/tables_v2/tab_incomplete.tex and outputs/figures_v2/{fig_tier_comparison,fig_u14m_per_category}.{pdf,png}.
@@ -13,7 +14,8 @@ import paper_figures as pf
 import paper_tables as pt
 
 REAL = {"IGTR-u14m": "IGTR-PD", "SMTR-u14m": "SMTR", "SVTRv2-B-real": "SVTRv2-B"}
-REAL_SHADES = ["#1d4f91", "#9ec5f4", "#4a6fa5"]  # MAERec-B keeps the real-data blue of the paper
+REAL_SHADES = ["#9ec5f4", "#4a6fa5"]  # the best real-data model keeps the real-data blue of the paper
+DROP = {"PARSeq-STR", "MAERec-B-STR"}  # trained on data that overlaps the Union14M benchmark (186 crops)
 
 
 def main():
@@ -31,17 +33,19 @@ def main():
         data["restoration"][m] = pd.restoration_rate(real, m, pairs)
         pd.DISPLAY[m], pd.GROUP[m] = d, "str_real"  # the dicts paper_tables and paper_figures imported
 
-    models = pd.available(data)
-    i = models.index("MAERec-B-STR") + 1
+    models = [m for m in pd.available(data) if m not in DROP]
+    i = max(j for j, m in enumerate(models) if pd.GROUP[m] == "str_synth") + 1
     models[i:i] = list(REAL)
 
     out = os.path.join(pd.ROOT, "outputs", "tables_v2")
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "tab_incomplete.tex"), "w").write(pt.incomplete_table(data, models))
 
+    pf.available = lambda d: [m for m in pd.available(d) if m not in DROP] + list(REAL)
     chosen, colors = pf.selected_models(data)
-    assert chosen[1][0] == "MAERec-B-STR", chosen[1]  # still the best real-data model over the 3 groups
-    chosen[2:2] = [(m, f"{d} (real-data STR)") for m, d in REAL.items()]
+    best = chosen[1][0]
+    assert best in REAL and not DROP & {m for m, _ in chosen}, chosen
+    chosen[2:2] = [(m, f"{d} (real-data STR)") for m, d in REAL.items() if m != best]
     colors[2:2] = REAL_SHADES
     pf.OUT_DIR = os.path.join(pd.ROOT, "outputs", "figures_v2")
     os.makedirs(pf.OUT_DIR, exist_ok=True)
