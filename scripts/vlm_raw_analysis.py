@@ -8,7 +8,8 @@ with the stored board predictions (parser mode "trim"). Options, applied to the 
   quotes  strip only " and ' at both ends
 Writes results/exact_analysis/vlm_raw_exact.csv: per model, group and option the unweighted mean over the
 group's datasets (as in the summary table) of Exact, word accuracy and 1-NED, plus how many raw answers
-trim changes and how many trimmed answers differ from the stored ones.
+trim changes and how many trimmed answers differ from the stored ones; vlm_raw_exact_per_dataset.csv gives the
+same per dataset.
 """
 import csv
 import glob
@@ -25,6 +26,7 @@ OPTIONS = {"trim": lambda s: s.strip().strip(TRIM), "raw": lambda s: s.strip(), 
 REFS = ["Florence-2-large-STR@v1", "GOT-OCR-2.0-STR@v1", "Qwen3-VL-2B-STR@v1", "Qwen3-VL-8B-STR@v2",
         "Qwen2.5-VL-7B-STR@v2", "LLaVA-NeXT-Mistral-7B-STR@v2", "InternVL3-8B-STR@v2"]
 OUT = os.path.join(pd.RESULTS, "exact_analysis", "vlm_raw_exact.csv")
+OUT_DS = OUT.replace(".csv", "_per_dataset.csv")
 
 
 def main():
@@ -36,9 +38,11 @@ def main():
             import_folder(os.path.join(runs[0], "predictions"), NAMES[ref] + "__raw")
     rows = pd.load_rows()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", newline="") as f:
-        w = csv.writer(f)
+    with open(OUT, "w", newline="") as f, open(OUT_DS, "w", newline="") as fd:
+        w, wd = csv.writer(f), csv.writer(fd)
         w.writerow(["model", "group", "option", "exact", "acc", "ned", "n", "changed_by_option", "trim_vs_stored_diff"])
+        wd.writerow(["model", "group", "dataset", "option", "exact", "acc", "ned", "n", "changed_by_option",
+                     "trim_vs_stored_diff"])
         for ref in REFS:
             m = NAMES[ref]
             if (m + "__raw", "IIIT5K") not in rows:
@@ -51,20 +55,24 @@ def main():
                         stored = dict((i, p) for i, p, _ in rows[(m, ds)])
                         raw = sorted(rows[(m + "__raw", ds)])
                         assert len(raw) == len(stored), (m, ds)
-                        e = a = d = 0
+                        e = a = d = ch = df = 0
                         for i, r, t in raw:
                             p = fn(r)
-                            changed += p != r
-                            diff += OPTIONS["trim"](r) != stored[i]
+                            ch += p != r
+                            df += OPTIONS["trim"](r) != stored[i]
                             e += p.lower() == t.lower()
                             a += pd.alnum(p) == pd.alnum(t)
                             d += pd.ned(pd.alnum(p), pd.alnum(t))
                         k = len(raw)
                         n += k
+                        changed += ch
+                        diff += df
+                        wd.writerow([pd.DISPLAY[m], g, ds, opt, round(100 * e / k, 2), round(100 * a / k, 2),
+                                     round(100 * d / k, 2), k, ch, df])
                         ex.append(100 * e / k); ac.append(100 * a / k); nd.append(100 * d / k)
                     avg = lambda v: round(sum(v) / len(v), 2)  # noqa: E731
                     w.writerow([pd.DISPLAY[m], g, opt, avg(ex), avg(ac), avg(nd), n, changed, diff])
-    print("written", OUT)
+    print("written", OUT, OUT_DS)
 
 
 if __name__ == "__main__":
