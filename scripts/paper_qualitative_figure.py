@@ -12,7 +12,7 @@ from paper_data import DISPLAY, FIG_DIR, PRED_DIR, alnum, crops
 OUT = os.path.join(FIG_DIR, "fig_qualitative_hallucination")
 DATASET = "U14M-incomplete"
 INDICES = [3, 4, 9]
-MODELS = ["ASTER-STR", "PARSeq-STR", "GOT-OCR-2.0-hf", "Qwen3-VL-2B-Instruct", "llava-v1.6-mistral-7b-hf",
+MODELS = ["ASTER-STR", "GOT-OCR-2.0-hf", "Qwen3-VL-2B-Instruct", "llava-v1.6-mistral-7b-hf",
           "InternVL3-8B-hf"]
 
 INK, SECONDARY_INK, CORRECT, WRONG = "#0b0b0b", "#52514e", "#0ca30c", "#d03b3b"
